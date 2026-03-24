@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="two-cols">
+  <article class="card">
+    <span class="badge">Sesión activa</span>
+    <h1 class="title">Bienvenido, {{ name }}</h1>
+    <p class="subtitle">Nombre completo del usuario autenticado: <strong>{{ name }}</strong></p>
+    <p class="subtitle">Correo asociado: <strong>{{ email }}</strong></p>
+  </article>
+
+  <article class="card">
+    <h2 class="title" style="font-size: 1.5rem;">Acceso del sistema</h2>
+    {% if is_admin %}
+      <p class="subtitle">Tienes privilegios de administrador. Puedes entrar al área de <a href="/admin">Administrador</a>.</p>
+    {% else %}
+      <p class="subtitle">Tu cuenta tiene perfil de usuario estándar. Si necesitas privilegios de administrador, solicita el cambio a soporte.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

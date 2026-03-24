@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="two-cols">
+    <article class="card">
+        <span class="badge">Nueva cuenta</span>
+        <h1 class="title">Crear usuario</h1>
+        <p class="subtitle">Registra tus datos para acceder al sistema de autenticación.</p>
+    </article>
+
+    <article class="card">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% if 'successful' in messages[0] %}
+                <div class="notice success">{{ messages[0] }}</div>
+            {% else %}
+                <div class="notice">{{ messages[0] }}. Ir a <a href="{{ url_for('auth.login') }}">login</a>.</div>
+            {% endif %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/security/register">
+            <div class="field">
+                <input class="input" type="email" name="email" placeholder="Email" required autofocus>
+            </div>
+
+            <div class="field">
+                <input class="input" type="text" name="name" placeholder="Nombre completo" required>
+            </div>
+
+            <div class="field">
+                <input class="input" type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button class="button" type="submit">Registrar cuenta</button>
+        </form>
+    </article>
+</section>
+{% endblock %}

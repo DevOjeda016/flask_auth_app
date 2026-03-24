@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="two-cols">
+  <article class="card">
+    <span class="badge">Autenticación y autorización con Flask</span>
+    <h1 class="title">Tu acceso, con una experiencia más cuidada</h1>
+    <p class="subtitle">
+      Esta versión incluye registro de eventos de seguridad y una interfaz más moderna.
+      Inicia sesión para ver tu perfil con tu nombre completo y validar los eventos en el log.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2 class="title" style="font-size: 1.6rem;">Eventos que ahora se registran</h2>
+    <p class="subtitle">Inicio de aplicación, login exitoso, login fallido, registros de usuario y errores.</p>
+    <p class="subtitle" style="margin-top: 0.8rem;">Archivo de salida: <strong>logs/auth_events.log</strong></p>
+  </article>
+</section>
+{% endblock %}

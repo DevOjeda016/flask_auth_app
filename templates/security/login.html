@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="two-cols">
+    <article class="card">
+        <span class="badge">Ingreso seguro</span>
+        <h1 class="title">Iniciar sesión</h1>
+        <p class="subtitle">Usa tu correo y contraseña para entrar a tu panel personal.</p>
+    </article>
+
+    <article class="card">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% if 'successful' in messages[0] %}
+                <div class="notice success">{{ messages[0] }}</div>
+            {% else %}
+                <div class="notice">{{ messages[0] }}</div>
+            {% endif %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/security/login">
+            <div class="field">
+                <input class="input" type="email" name="email" placeholder="Email" required autofocus>
+            </div>
+
+            <div class="field">
+                <input class="input" type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="field">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Recuérdame
+                </label>
+            </div>
+
+            <button class="button" type="submit">Entrar</button>
+        </form>
+    </article>
+</section>
+{% endblock %}
